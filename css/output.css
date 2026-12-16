@@ -1,0 +1,50 @@
+.output {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 14px 14px 18px;
+  border-radius: 14px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.password {
+  flex: 1;
+  min-height: 1.5em;
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: clamp(1rem, 3.6vw, 1.3rem);
+  line-height: 1.5;
+  word-break: break-all;
+  user-select: all;
+}
+
+.password .digit {
+  color: var(--digit);
+}
+
+.password .symbol {
+  color: var(--symbol);
+}
+
+.icon-button {
+  flex-shrink: 0;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.icon-button:hover {
+  transform: translateY(-1px);
+}
+
+.icon-button.is-copied {
+  background: #16a34a;
+  border-color: #16a34a;
+}
