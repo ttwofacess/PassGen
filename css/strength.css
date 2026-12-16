@@ -1,0 +1,41 @@
+.strength {
+  display: grid;
+  gap: 8px;
+}
+
+.strength-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+}
+
+.strength-header strong {
+  color: var(--strength);
+}
+
+.bar {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.bar div {
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: var(--strength);
+  box-shadow: 0 0 12px var(--strength);
+  transition: width 0.4s ease, background 0.4s;
+}
+
+.formula {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.formula code {
+  color: var(--text);
+}

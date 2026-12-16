@@ -1,0 +1,82 @@
+.options {
+  display: grid;
+  gap: 14px;
+}
+
+.options[hidden] {
+  display: none;
+}
+
+.range {
+  display: grid;
+  gap: 8px;
+}
+
+.range label {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+}
+
+.range output {
+  min-width: 2.5ch;
+  padding: 0 8px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  color: var(--accent);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+input[type='range'] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.checks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 8px;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  cursor: pointer;
+  font-size: 0.92rem;
+}
+
+.check small {
+  margin-left: auto;
+  font-family: ui-monospace, Menlo, monospace;
+  color: var(--muted);
+}
+
+.check input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--accent);
+}
+
+select {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+}
+
+.select-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  font-size: 0.92rem;
+}
