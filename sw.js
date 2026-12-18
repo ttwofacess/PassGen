@@ -34,6 +34,13 @@ const APP_SHELL = [
   './icons/apple-touch-icon.png',
 ].map((path) => new URL(path, SCOPE_URL).href)
 
+let currentCachePromise = null
+
+function currentCache() {
+  if (!currentCachePromise) currentCachePromise = caches.open(CACHE_NAME)
+  return currentCachePromise
+}
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
     (async () => {
@@ -55,14 +62,24 @@ self.addEventListener('activate', (event) => {
     (async () => {
       await self.clients.claim()
 
-      const keys = await caches.keys()
+      const oldKeys = (await caches.keys()).filter(
+        (key) => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME
+      )
+      const previousKey = oldKeys[oldKeys.length - 1]
+
       await Promise.all(
-        keys
-          .filter((key) => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME)
+        oldKeys
+          .filter((key) => key !== previousKey)
           .map((key) => caches.delete(key))
       )
     })()
   )
+})
+
+self.addEventListener('message', (event) => {
+  if (event.data?.type === 'SKIP_WAITING') {
+    event.waitUntil(self.skipWaiting())
+  }
 })
 
 self.addEventListener('fetch', (event) => {
@@ -76,12 +93,16 @@ self.addEventListener('fetch', (event) => {
 
   if (request.mode === 'navigate') {
     event.respondWith(
-      caches.match(INDEX_URL).then((cached) => cached || fetch(request))
+      currentCache()
+        .then((cache) => cache.match(INDEX_URL))
+        .then((cached) => cached || fetch(request))
     )
     return
   }
 
   event.respondWith(
-    caches.match(request).then((cached) => cached || fetch(request))
+    currentCache()
+      .then((cache) => cache.match(request))
+      .then((cached) => cached || fetch(request))
   )
 })
