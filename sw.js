@@ -4,10 +4,9 @@ const CACHE_PREFIX = 'passgen-'
 const CACHE_NAME = `${CACHE_PREFIX}${self.PASSGEN_VERSION}`
 const SCOPE_URL = new URL('./', self.location).href
 const SCOPE_PATH = new URL(SCOPE_URL).pathname
-const INDEX_URL = new URL('./index.html', SCOPE_URL).href
 
 const APP_SHELL = [
-  './index.html',
+  './',
   './app.js',
   './js/clipboard.js',
   './js/constants.js',
@@ -43,6 +42,19 @@ function currentCache() {
   return currentCachePromise
 }
 
+async function previousCacheNeedsActivation() {
+  const previousName = (await caches.keys())
+    .filter((key) => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME)
+    .sort()
+    .at(-1)
+
+  if (!previousName) return false
+
+  const cache = await caches.open(previousName)
+  const response = await cache.match(new URL('./index.html', SCOPE_URL).href)
+  return Boolean(response?.redirected)
+}
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
     (async () => {
@@ -55,6 +67,8 @@ self.addEventListener('install', (event) => {
         if (!existed) await caches.delete(CACHE_NAME)
         throw error
       }
+
+      if (await previousCacheNeedsActivation()) await self.skipWaiting()
     })()
   )
 })
@@ -96,7 +110,7 @@ self.addEventListener('fetch', (event) => {
   if (request.mode === 'navigate') {
     event.respondWith(
       currentCache()
-        .then((cache) => cache.match(INDEX_URL))
+        .then((cache) => cache.match(SCOPE_URL))
         .then((cached) => cached || fetch(request))
     )
     return
