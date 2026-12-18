@@ -54,3 +54,9 @@ $copy.addEventListener('click', () => copyPassword($copy, $password))
 
 syncOutputs({ $length, $lengthOutput, $words, $wordsOutput })
 generate()
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker
+    .register('./sw.js', { scope: './', updateViaCache: 'none' })
+    .catch((error) => console.error('No se pudo registrar el service worker:', error))
+}
