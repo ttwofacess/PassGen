@@ -23,7 +23,10 @@
 
 <body>
   <main>
-    <h1>🔐 Generador de contraseñas</h1>
+    <header class="app-header">
+      <h1>🔐 Generador de contraseñas</h1>
+      <button id="pwa-install" class="pwa-install-button" type="button" hidden>Instalar app</button>
+    </header>
 
     <div class="card">
       <div class="tabs" role="tablist">
@@ -94,6 +97,7 @@
     </div>
   </section>
   <p id="pwa-update-status" class="pwa-update-status" role="status" aria-live="polite" aria-atomic="true"></p>
+  <p id="pwa-install-status" class="pwa-install-status" role="status" aria-live="polite" aria-atomic="true"></p>
 </body>
 
 </html>

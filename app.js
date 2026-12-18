@@ -3,6 +3,7 @@ import { renderPassword, renderStrength } from './js/render.js'
 import { copyPassword } from './js/clipboard.js'
 import { readPasswordOptions, readPassphraseOptions, syncOutputs, keepLastCharset } from './js/settings.js'
 import { initPwaUpdates } from './js/pwa-updates.js'
+import { initPwaInstall } from './js/pwa-install.js'
 
 const $password = document.querySelector('.password')
 const $regenerate = document.querySelector('#regenerate')
@@ -56,3 +57,4 @@ $copy.addEventListener('click', () => copyPassword($copy, $password))
 syncOutputs({ $length, $lengthOutput, $words, $wordsOutput })
 generate()
 initPwaUpdates()
+initPwaInstall()
