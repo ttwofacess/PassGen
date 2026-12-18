@@ -24,6 +24,7 @@ const APP_SHELL = [
   './css/output.css',
   './css/strength.css',
   './css/options.css',
+  './css/pwa-update.css',
   './manifest.webmanifest',
   './icons/icon.svg',
   './icons/icon-192.png',

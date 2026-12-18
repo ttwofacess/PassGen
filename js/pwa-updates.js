@@ -9,7 +9,36 @@ let notifiedWorker = null
 let lastCheck = 0
 let periodicTimer = null
 let initialized = false
+let notice = null
+let noticeStatus = null
 const watchedWorkers = new WeakSet()
+
+const UPDATE_NOTICE_MESSAGE = 'Hay una nueva versión disponible. Al actualizar se generará un resultado nuevo.'
+
+function showNotice() {
+  if (!notice || !notice.hidden) return
+
+  notice.hidden = false
+  if (noticeStatus) noticeStatus.textContent = UPDATE_NOTICE_MESSAGE
+}
+
+function hideNotice() {
+  if (!notice) return
+
+  notice.hidden = true
+  if (noticeStatus) noticeStatus.textContent = ''
+}
+
+function initUpdateNotice() {
+  notice = document.querySelector('#pwa-update')
+  noticeStatus = document.querySelector('#pwa-update-status')
+  const later = document.querySelector('#pwa-update-later')
+
+  if (!notice) return
+
+  window.addEventListener(UPDATE_AVAILABLE_EVENT, showNotice)
+  later?.addEventListener('click', hideNotice)
+}
 
 function announce(worker) {
   if (!worker || worker === notifiedWorker) return
@@ -82,6 +111,8 @@ async function register() {
 export function initPwaUpdates() {
   if (initialized || !('serviceWorker' in navigator)) return
   initialized = true
+
+  initUpdateNotice()
 
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') checkForUpdate()
