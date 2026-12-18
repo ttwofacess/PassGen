@@ -2,6 +2,7 @@ import { generatePassword, generatePassphrase } from './js/generator.js'
 import { renderPassword, renderStrength } from './js/render.js'
 import { copyPassword } from './js/clipboard.js'
 import { readPasswordOptions, readPassphraseOptions, syncOutputs, keepLastCharset } from './js/settings.js'
+import { initPwaUpdates } from './js/pwa-updates.js'
 
 const $password = document.querySelector('.password')
 const $regenerate = document.querySelector('#regenerate')
@@ -54,9 +55,4 @@ $copy.addEventListener('click', () => copyPassword($copy, $password))
 
 syncOutputs({ $length, $lengthOutput, $words, $wordsOutput })
 generate()
-
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker
-    .register('./sw.js', { scope: './', updateViaCache: 'none' })
-    .catch((error) => console.error('No se pudo registrar el service worker:', error))
-}
+initPwaUpdates()

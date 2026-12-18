@@ -12,6 +12,7 @@ const APP_SHELL = [
   './js/clipboard.js',
   './js/constants.js',
   './js/generator.js',
+  './js/pwa-updates.js',
   './js/random.js',
   './js/render.js',
   './js/settings.js',
