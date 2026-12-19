@@ -12,9 +12,7 @@
   border-radius: 16px;
   background: var(--surface);
   color: var(--text);
-  box-shadow:
-    0 20px 60px -20px rgba(167, 139, 250, 0.45),
-    0 10px 30px rgba(0, 0, 0, 0.35);
+  box-shadow: var(--notice-shadow);
 }
 
 .pwa-update[hidden] {
@@ -71,11 +69,11 @@
 .pwa-update-button--primary {
   border-color: var(--accent);
   background: var(--accent);
-  color: var(--bg);
+  color: var(--on-accent);
 }
 
 .pwa-update-button--primary:hover {
-  background: #c4b5fd;
+  background: var(--accent-hover);
 }
 
 .pwa-update-button:disabled {

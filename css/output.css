@@ -45,6 +45,7 @@
 }
 
 .icon-button.is-copied {
-  background: #16a34a;
-  border-color: #16a34a;
+  background: var(--success);
+  border-color: var(--success);
+  color: var(--on-success);
 }
