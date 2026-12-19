@@ -29,10 +29,14 @@
   display: none;
 }
 
-.pwa-install-button:hover {
+.pwa-install-button:not(:disabled):hover {
   background: var(--accent);
   color: var(--on-accent);
   transform: translateY(-1px);
+}
+
+.pwa-install-button:not(:disabled):active {
+  transform: translateY(0);
 }
 
 .pwa-install-button:focus-visible {

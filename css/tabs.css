@@ -15,9 +15,15 @@
   font: inherit;
   font-weight: 600;
   cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.tabs button:hover {
+  color: var(--text);
 }
 
 .tabs button[aria-selected='true'] {
-  background: var(--surface-2);
+  background: var(--tab-active-bg);
   color: var(--text);
+  box-shadow: var(--tab-active-shadow);
 }

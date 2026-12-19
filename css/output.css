@@ -37,11 +37,16 @@
   font: inherit;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.2s, transform 0.15s;
+  transition: background 0.2s, border-color 0.2s, transform 0.15s;
 }
 
 .icon-button:hover {
+  border-color: var(--accent);
   transform: translateY(-1px);
+}
+
+.icon-button:active {
+  transform: translateY(0);
 }
 
 .icon-button.is-copied {
