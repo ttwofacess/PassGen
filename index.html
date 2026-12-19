@@ -16,6 +16,23 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="PassGen">
+
+  <script>
+    (() => {
+      let theme = 'dark'
+      try {
+        const stored = localStorage.getItem('passgen-theme')
+        if (stored === 'light' || stored === 'dark') theme = stored
+      } catch {
+        // Sin almacenamiento disponible: se usa el tema oscuro
+      }
+      document.documentElement.dataset.theme = theme
+      document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', theme)
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'light' ? '#f4f3fb' : '#09090f')
+      document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]')?.setAttribute('content', theme === 'light' ? 'default' : 'black')
+    })()
+  </script>
+
   <link rel="stylesheet" href="css/main.css">
 
   <script type="module" src="app.js"></script>
@@ -27,6 +44,7 @@
       <h1>🔐 Generador de contraseñas</h1>
       <button id="theme-toggle" class="theme-toggle" type="button">
         <span class="theme-toggle-icon" aria-hidden="true">☀</span>
+        <span class="theme-toggle-state">Tema oscuro activo.</span>
         <span class="theme-toggle-label">Cambiar a claro</span>
       </button>
       <button id="pwa-install" class="pwa-install-button" type="button" hidden>Instalar app</button>
