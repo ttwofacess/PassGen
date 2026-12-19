@@ -1,9 +1,9 @@
 export const STRENGTH_LEVELS = [
-  { min: 0, label: 'Muy débil', color: '#ef4444' },
-  { min: 36, label: 'Débil', color: '#f97316' },
-  { min: 60, label: 'Aceptable', color: '#eab308' },
-  { min: 80, label: 'Fuerte', color: '#22c55e' },
-  { min: 110, label: 'Muy fuerte', color: '#10b981' }
+  { min: 0, label: 'Muy débil', color: 'var(--strength-very-weak)' },
+  { min: 36, label: 'Débil', color: 'var(--strength-weak)' },
+  { min: 60, label: 'Aceptable', color: 'var(--strength-acceptable)' },
+  { min: 80, label: 'Fuerte', color: 'var(--strength-strong)' },
+  { min: 110, label: 'Muy fuerte', color: 'var(--strength-very-strong)' }
 ]
 
 // Suponemos un ataque offline con GPUs: 10.000 millones de intentos por segundo

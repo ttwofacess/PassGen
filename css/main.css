@@ -4,3 +4,6 @@
 @import url('output.css');
 @import url('strength.css');
 @import url('options.css');
+@import url('pwa-install.css');
+@import url('pwa-update.css');
+@import url('theme.css');
